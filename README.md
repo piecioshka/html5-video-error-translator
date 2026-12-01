@@ -18,15 +18,42 @@ npm install html5-video-error-translator
 ```
 
 ```javascript
-var translate = require('html5-video-error-translator').translate;
+// CommonJS
+const { translate, describe } = require('html5-video-error-translator');
+// ES modules
+// import { translate, describe } from 'html5-video-error-translator';
 
-var videoElement = document.querySelector('video#my-video');
+const videoElement = document.querySelector('video#my-video');
 
-// Native
-videoElement.addEventListener('error', function (evt) {
-    console.log(translate(evt);
+// Pass the `error` event
+videoElement.addEventListener('error', (evt) => {
+    console.log(translate(evt));
+    // MEDIA_ERR_SRC_NOT_SUPPORTED (4) The media resource indicated by the src attribute was not suitable. Details: <browser message>
+});
+
+// ...or the `MediaError` itself
+if (videoElement.error) {
+    console.log(translate(videoElement.error));
+}
+
+// ...or just the code (1-4)
+console.log(translate(3)); // MEDIA_ERR_DECODE (3) An error of some description occurred ...
+```
+
+`translate()` returns the error name, code and description. When the browser puts details in `MediaError.message`, they are appended after `Details:`.
+
+Use `describe()` when you want to log the fields separately:
+
+```javascript
+videoElement.addEventListener('error', (evt) => {
+    const { name, code, description, message } = describe(evt);
+    console.error(name, code, message);
 });
 ```
+
+Codes outside 1-4 are reported as `MEDIA_ERR_UNKNOWN` with an empty `description`. Any other input (e.g. an event without `target.error`, like an `error` event fired on a `<source>` element) throws a `TypeError`.
+
+TypeScript types are included.
 
 ## License
 

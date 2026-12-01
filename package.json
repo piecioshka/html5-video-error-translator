@@ -9,7 +9,7 @@
         "url": "https://piecioshka.pl"
     },
     "scripts": {
-        "test": "jasmine test/unit/*.js",
+        "test": "jasmine \"test/unit/*.{js,mjs}\"",
         "coverage": "nyc npm run test && nyc report --reporter=html"
     },
     "devDependencies": {
@@ -23,7 +23,8 @@
     "files": [
         "src",
         "index.js",
-        "package.json",
+        "index.mjs",
+        "index.d.ts",
         "README.md",
         "LICENSE"
     ],
@@ -38,5 +39,17 @@
         "normalize",
         "translate"
     ],
-    "main": "index.js"
+    "main": "index.js",
+    "types": "index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./index.d.ts",
+            "import": "./index.mjs",
+            "require": "./index.js"
+        },
+        "./index.js": "./index.js",
+        "./src": "./src/index.js",
+        "./src/index.js": "./src/index.js",
+        "./package.json": "./package.json"
+    }
 }
