@@ -12,9 +12,11 @@ describe('ESM entry', function () {
         expect(describeError(4).name).toBe('MEDIA_ERR_SRC_NOT_SUPPORTED');
     });
 
-    it('should expose the same functions as the CommonJS entry', function () {
-        expect(translate).toBe(cjs.translate);
-        expect(describeError).toBe(cjs.describe);
-        expect(defaultExport).toBe(cjs);
+    it('should expose a default export with the same API as the CommonJS entry', function () {
+        expect(Object.keys(defaultExport).sort()).toEqual(Object.keys(cjs).sort());
+        expect(defaultExport.translate).toBe(translate);
+        expect(defaultExport.describe).toBe(describeError);
+        expect(translate(3)).toBe(cjs.translate(3));
+        expect(describeError(4)).toEqual(cjs.describe(4));
     });
 });

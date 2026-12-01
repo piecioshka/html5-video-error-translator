@@ -9,12 +9,17 @@
         "url": "https://piecioshka.pl"
     },
     "scripts": {
+        "build": "node scripts/build-cjs.mjs",
+        "prepack": "npm run build",
         "test": "jasmine \"test/unit/*.{js,mjs}\"",
         "coverage": "nyc npm run test && nyc report --reporter=html"
     },
     "devDependencies": {
         "jasmine": "^3.10.0",
         "nyc": "^15.1.0"
+    },
+    "engines": {
+        "node": ">=12.20"
     },
     "repository": {
         "type": "git",
@@ -48,8 +53,10 @@
             "require": "./index.js"
         },
         "./index.js": "./index.js",
+        "./index.mjs": "./index.mjs",
         "./src": "./src/index.js",
         "./src/index.js": "./src/index.js",
+        "./src/index.mjs": "./src/index.mjs",
         "./package.json": "./package.json"
     }
 }

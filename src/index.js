@@ -1,3 +1,4 @@
+// Generated from src/index.mjs by scripts/build-cjs.mjs - do not edit.
 'use strict';
 
 // Codes and descriptions of `MediaError`, as defined by the HTML specification.
@@ -113,6 +114,6 @@ function translate(input) {
 }
 
 module.exports = {
-    translate: translate,
-    describe: describe
+    describe: describe,
+    translate: translate
 };

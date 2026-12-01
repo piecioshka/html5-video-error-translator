@@ -1,5 +1,5 @@
-import lib from './index.js';
+// Native ES module entry: works in Node and directly in browsers (`<script type="module">`).
+import { translate, describe } from './src/index.mjs';
 
-export const translate = lib.translate;
-export const describe = lib.describe;
-export default lib;
+export { translate, describe };
+export default { translate: translate, describe: describe };

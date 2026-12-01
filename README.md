@@ -55,6 +55,22 @@ Codes outside 1-4 are reported as `MEDIA_ERR_UNKNOWN` with an empty `description
 
 TypeScript types are included.
 
+### Browser without a bundler
+
+`index.mjs` is a native ES module, so it works directly in `<script type="module">`:
+
+```html
+<script type="module">
+    import { translate } from './node_modules/html5-video-error-translator/index.mjs';
+    // ...or from a CDN:
+    // import { translate } from 'https://cdn.jsdelivr.net/npm/html5-video-error-translator@1/index.mjs';
+
+    document.querySelector('video').addEventListener('error', (evt) => {
+        console.error(translate(evt));
+    });
+</script>
+```
+
 ## License
 
 [The MIT License](https://piecioshka.mit-license.org) @ 2026
